@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   PER-SITE BRAND PALETTE  ·  derived from the CMA logo (forest green on cream).
+   When cloning for another agent, this block + lib/site.ts are what you change.
+   ───────────────────────────────────────────────────────────── */
+@theme {
+  --color-tinta: #14241b;        /* deepest green-black, headings */
+  --color-pino: #213d31;         /* primary brand green (logo ink) */
+  --color-pino-soft: #2d513f;    /* hover */
+  --color-salvia: #5d7a6a;       /* muted sage, secondary text */
+  --color-crema: #f3eee2;        /* page background */
+  --color-marfil: #fbf8f1;       /* card surface */
+  --color-linea: rgba(33, 61, 49, 0.16);
+  --color-linea-fuerte: rgba(33, 61, 49, 0.32);
+  --color-disp: #3e7a52;         /* Disponible */
+  --color-apar: #b5832f;         /* Apartada */
+  --color-vend: #8a4b3b;         /* Vendida */
+  --color-filter-bg: #1b3429;    /* filter-bar field background */
+  --color-filter-border: #345545;
+
+  /* Fonts — reference the next/font variables set on <html> in layout.tsx */
+  --font-display: var(--font-archivo);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-plex-mono);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-crema);
+    color: var(--color-tinta);
+    font-family: var(--font-body), system-ui, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display), sans-serif;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ── Brand-specific visuals: not worth utility classes ───────── */
+.gable-clip {
+  clip-path: polygon(50% 0, 100% 26%, 100% 100%, 0 100%, 0 26%);
+}
+.hero-gradient {
+  background: radial-gradient(120% 80% at 50% 0%, #36604c 0%, #213d31 55%, rgba(22, 48, 36, 0.51) 100%);
+}
+.card-img-gradient {
+  background: linear-gradient(150deg, #cfd8cd 0%, #aebfae 55%, #8fa593 100%);
+}
+.photo-gradient {
+  background: linear-gradient(160deg, #2d513f, #16302a);
+}
+.map-grid {
+  background:
+    repeating-linear-gradient(0deg, #e3ddcd 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, #e3ddcd 0 1px, transparent 1px 26px),
+    #ece6d6;
+}
+.stamp-rot {
+  transform: rotate(-9deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
