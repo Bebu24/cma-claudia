@@ -1,10 +1,13 @@
 import type { Property } from "./types";
+import { client } from "@/sanity/client";
+import { isSanityConfigured } from "@/sanity/env";
+import { PROPERTIES_QUERY, FEATURED_QUERY } from "@/sanity/queries";
 
-// ⚠ PLACEHOLDER DATA — five invented León listings, for the prototype build only.
-// Chunk 2 replaces the bodies of the getters below with Sanity fetches; the
-// component tree never changes because it only ever calls getProperties().
+// ⚠ PLACEHOLDER DATA — five invented León listings. Used only as a fallback
+// before the Sanity project is configured (no NEXT_PUBLIC_SANITY_PROJECT_ID).
+// Once Sanity is connected, real listings come from the Content Lake instead.
 
-const properties: Property[] = [
+const placeholderProperties: Property[] = [
   {
     ref: "CMA-150",
     title: "Casa en Lomas del Campestre",
@@ -93,9 +96,23 @@ const properties: Property[] = [
 ];
 
 export async function getProperties(): Promise<Property[]> {
-  return properties;
+  if (!isSanityConfigured) return placeholderProperties;
+  try {
+    return await client.fetch<Property[]>(PROPERTIES_QUERY);
+  } catch (e) {
+    console.error("Sanity: no se pudieron cargar las propiedades:", e);
+    return [];
+  }
 }
 
-export async function getFeaturedProperty(): Promise<Property> {
-  return properties.find((p) => p.featured) ?? properties[0];
+export async function getFeaturedProperty(): Promise<Property | null> {
+  if (!isSanityConfigured) {
+    return placeholderProperties.find((p) => p.featured) ?? placeholderProperties[0] ?? null;
+  }
+  try {
+    return (await client.fetch<Property | null>(FEATURED_QUERY)) ?? null;
+  } catch (e) {
+    console.error("Sanity: no se pudo cargar la propiedad destacada:", e);
+    return null;
+  }
 }

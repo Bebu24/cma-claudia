@@ -1,5 +1,7 @@
+import Image from "next/image";
 import type { Property } from "@/lib/types";
 import { formatPrice } from "@/lib/format";
+import { listingImageUrl } from "@/sanity/image";
 import { waLink, propertyMessage } from "@/lib/whatsapp";
 import { GableGlyph } from "./icons";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -22,6 +24,7 @@ function specPairs(p: Property): [string, string][] {
 }
 
 export function PropertyModal({ property: p, onClose }: { property: Property; onClose: () => void }) {
+  const img = p.images?.[0];
   return (
     <div
       role="dialog"
@@ -31,8 +34,20 @@ export function PropertyModal({ property: p, onClose }: { property: Property; on
       className="fixed inset-0 z-[60] flex items-start justify-center bg-[rgba(20,36,27,0.55)] backdrop-blur-[3px] p-[18px] overflow-y-auto"
     >
       <div onClick={(e) => e.stopPropagation()} className="bg-crema max-w-[780px] w-full rounded-[5px] overflow-hidden my-[24px]">
-        <div className="relative aspect-[16/9] card-img-gradient flex items-center justify-center">
-          <GableGlyph className="w-[18%] text-[#3c5343] opacity-40" />
+        <div className="relative aspect-[16/9] overflow-hidden">
+          {img ? (
+            <Image
+              src={listingImageUrl(img, 1280, 720)}
+              alt={p.title}
+              fill
+              sizes="(max-width:820px) 100vw, 780px"
+              className="object-cover"
+            />
+          ) : (
+            <div className="absolute inset-0 card-img-gradient flex items-center justify-center">
+              <GableGlyph className="w-[18%] text-[#3c5343] opacity-40" />
+            </div>
+          )}
           <button
             type="button"
             onClick={onClose}

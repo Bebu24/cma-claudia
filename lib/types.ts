@@ -2,6 +2,8 @@
 // so changing a field here later means changing it in two places — worth
 // settling now while the data is still local.
 
+import type { SanityImageSource } from "@sanity/image-url";
+
 export type PropertyStatus = "Disponible" | "Apartada" | "Vendida";
 export type Operation = "Venta" | "Renta";
 export type PropertyType = "Casa" | "Departamento" | "Terreno" | "Local" | "Oficina";
@@ -21,5 +23,5 @@ export interface Property {
   status: PropertyStatus;
   featured: boolean;    // pins the property into the hero
   description: string;
-  images?: string[];    // TODO (chunk 2): real photos from Sanity
+  images?: SanityImageSource[];   // listing photos from Sanity
 }
