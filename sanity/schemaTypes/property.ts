@@ -44,6 +44,13 @@ export const property = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: "mapAddress",
+      title: "Ubicación para el mapa (opcional)",
+      type: "string",
+      description:
+        "Colonia, calle o dirección. Se muestra en un mapa en la página. Déjalo vacío para no mostrar el mapa.",
+    }),
+    defineField({
       name: "price",
       title: "Precio (MXN)",
       type: "number",

@@ -5,6 +5,7 @@ import type { Property } from "@/lib/types";
 import { FilterBar, type Filters } from "./FilterBar";
 import { PropertyCard } from "./PropertyCard";
 import { PropertyModal } from "./PropertyModal";
+import { FloatingWhatsApp } from "./FloatingWhatsApp";
 
 const EMPTY: Filters = { op: "", tipo: "", rec: 0, precio: 0, col: "" };
 
@@ -64,6 +65,7 @@ export function PropertiesSection({ properties }: { properties: Property[] }) {
         </div>
       </section>
 
+      {!selected && <FloatingWhatsApp />}
       {selected && <PropertyModal property={selected} onClose={() => setSelected(null)} />}
     </>
   );

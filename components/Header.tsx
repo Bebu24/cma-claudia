@@ -1,7 +1,5 @@
 import { site } from "@/lib/site";
-import { waGeneric } from "@/lib/whatsapp";
 import { BrandMark } from "./icons";
-import { WhatsAppButton } from "./WhatsAppButton";
 import { MobileNav } from "./MobileNav";
 
 export function Header() {
@@ -20,14 +18,12 @@ export function Header() {
           </span>
         </a>
 
-        <nav className="hidden md:flex gap-[30px] items-center" aria-label="Principal">
-          <a href="#propiedades" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">Propiedades</a>
-          <a href="#claudia" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">{site.asesorLabel}</a>
-          <a href="#contacto" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">Contacto</a>
-        </nav>
-
-        <div className="flex items-center gap-2">
-          <WhatsAppButton href={waGeneric} label="WhatsApp" size="sm" />
+        <div className="flex items-center gap-[30px]">
+          <nav className="hidden md:flex gap-[30px] items-center" aria-label="Principal">
+            <a href="#propiedades" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">Propiedades</a>
+            <a href="#claudia" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">{site.asesorLabel}</a>
+            <a href="#contacto" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">Contacto</a>
+          </nav>
           <MobileNav />
         </div>
       </div>

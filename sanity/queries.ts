@@ -8,6 +8,7 @@ const projection = `
   "type": propertyType,
   operation,
   colonia,
+  mapAddress,
   price,
   status,
   featured,

@@ -14,6 +14,7 @@ export interface Property {
   type: PropertyType;
   operation: Operation;
   colonia: string;
+  mapAddress?: string;  // optional location for the map embed
   price: number;        // MXN. For Renta this is the monthly amount.
   bedrooms: number;
   bathrooms: number;
