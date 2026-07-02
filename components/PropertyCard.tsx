@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { Property, PropertyStatus } from "@/lib/types";
-import { formatPrice } from "@/lib/format";
+import { priceText } from "@/lib/format";
 import { listingImageUrl } from "@/sanity/image";
 import { BedIcon, BathIcon, CarIcon, AreaIcon, GableGlyph } from "./icons";
 
@@ -18,30 +19,46 @@ const dotColor: Record<PropertyStatus, string> = {
 function Specs({ p }: { p: Property }) {
   const item = "flex items-center gap-[5px] font-mono text-[0.78rem] text-[#3a4a40]";
   const icon = "w-[15px] h-[15px] text-salvia";
-  if (p.type === "Terreno") {
-    return (
-      <div className="flex flex-wrap gap-[13px] pt-[9px] mt-auto border-t border-linea">
-        <span className={item}><AreaIcon className={icon} />{p.lotM2} m² terreno</span>
-      </div>
-    );
-  }
+
+  // Only render the specs the listing actually has; empty fields show nothing.
+  const entries: React.ReactNode[] =
+    p.type === "Terreno"
+      ? [
+          p.lotM2 != null && (
+            <span key="lot" className={item}><AreaIcon className={icon} />{p.lotM2} m² terreno</span>
+          ),
+        ]
+      : [
+          p.bedrooms != null && (
+            <span key="rec" className={item}><BedIcon className={icon} />{p.bedrooms} rec</span>
+          ),
+          p.bathrooms != null && (
+            <span key="ban" className={item}><BathIcon className={icon} />{p.bathrooms} baños</span>
+          ),
+          p.parking != null && (
+            <span key="est" className={item}><CarIcon className={icon} />{p.parking}</span>
+          ),
+          p.builtM2 != null && (
+            <span key="m2" className={item}><AreaIcon className={icon} />{p.builtM2} m²</span>
+          ),
+        ];
+
+  const visible = entries.filter(Boolean);
+  if (visible.length === 0) return null;
+
   return (
     <div className="flex flex-wrap gap-[13px] pt-[9px] mt-auto border-t border-linea">
-      <span className={item}><BedIcon className={icon} />{p.bedrooms} rec</span>
-      <span className={item}><BathIcon className={icon} />{p.bathrooms} baños</span>
-      <span className={item}><CarIcon className={icon} />{p.parking}</span>
-      <span className={item}><AreaIcon className={icon} />{p.builtM2} m²</span>
+      {visible}
     </div>
   );
 }
 
-export function PropertyCard({ property: p, onSelect }: { property: Property; onSelect: (p: Property) => void }) {
+export function PropertyCard({ property: p }: { property: Property }) {
   const sold = p.status === "Vendida";
   const dim = sold ? "saturate-[.45] brightness-[.92]" : "";
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(p)}
+    <Link
+      href={`/propiedad/${p.slug}`}
       aria-label={p.title}
       className="group text-left bg-marfil border border-linea rounded-[4px] overflow-hidden flex flex-col transition-transform duration-200 hover:-translate-y-[3px] hover:border-linea-fuerte hover:shadow-[0_20px_40px_-28px_rgba(20,36,27,0.55)] focus-visible:outline-2 focus-visible:outline-pino focus-visible:outline-offset-2"
     >
@@ -70,6 +87,11 @@ export function PropertyCard({ property: p, onSelect }: { property: Property; on
         <span className="absolute right-[10px] top-[10px] bg-pino text-crema font-mono text-[0.62rem] tracking-[0.1em] uppercase px-[0.6em] py-[0.3em] rounded-[2px]">
           {p.operation}
         </span>
+        {(p.images?.length ?? 0) > 1 && (
+          <span className="absolute left-[10px] bottom-[8px] bg-marfil/90 text-[#3a4a40] font-mono text-[0.6rem] tracking-[0.08em] uppercase px-[0.55em] py-[0.3em] rounded-[2px]">
+            {p.images!.length} fotos
+          </span>
+        )}
         {sold && (
           <span className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <span className="stamp-rot font-display font-extrabold tracking-[0.18em] text-[1.1rem] text-vend border-[2.5px] border-vend rounded-[3px] px-[0.7em] py-[0.25em] bg-marfil/80">
@@ -83,11 +105,11 @@ export function PropertyCard({ property: p, onSelect }: { property: Property; on
         <span className="font-display font-semibold text-[1.08rem] text-tinta">{p.title}</span>
         <span className="text-[0.84rem] text-salvia -mt-[4px]">{p.colonia}, León</span>
         <span className="font-mono font-medium text-[1.12rem] text-pino">
-          {formatPrice(p.price)}
-          {p.operation === "Renta" && <span className="text-[0.72rem] text-salvia"> /mes</span>}
+          {priceText(p.price)}
+          {p.price != null && p.operation === "Renta" && <span className="text-[0.72rem] text-salvia"> /mes</span>}
         </span>
         <Specs p={p} />
       </div>
-    </button>
+    </Link>
   );
 }

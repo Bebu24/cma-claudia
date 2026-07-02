@@ -12,9 +12,20 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const title = `${site.brandName} · ${site.agentShort} — Inmuebles en ${site.cityShort}`;
+const description = `${site.tagline}. Asesoría inmobiliaria personal en ${site.city}.`;
+
 export const metadata: Metadata = {
-  title: `${site.brandName} · ${site.agentShort} — Inmuebles en ${site.cityShort}`,
-  description: `${site.tagline}. Asesoría inmobiliaria personal en ${site.city}.`,
+  metadataBase: new URL(site.url),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: `${site.brandName} · ${site.agentShort}`,
+    locale: "es_MX",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

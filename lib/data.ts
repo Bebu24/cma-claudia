@@ -1,7 +1,12 @@
 import type { Property } from "./types";
 import { client } from "@/sanity/client";
 import { isSanityConfigured } from "@/sanity/env";
-import { PROPERTIES_QUERY, FEATURED_QUERY } from "@/sanity/queries";
+import {
+  PROPERTIES_QUERY,
+  FEATURED_QUERY,
+  PROPERTY_BY_SLUG_QUERY,
+  SLUGS_QUERY,
+} from "@/sanity/queries";
 
 // ⚠ PLACEHOLDER DATA — five invented León listings. Used only as a fallback
 // before the Sanity project is configured (no NEXT_PUBLIC_SANITY_PROJECT_ID).
@@ -10,6 +15,7 @@ import { PROPERTIES_QUERY, FEATURED_QUERY } from "@/sanity/queries";
 const placeholderProperties: Property[] = [
   {
     ref: "CMA-150",
+    slug: "casa-en-lomas-del-campestre",
     title: "Casa en Lomas del Campestre",
     type: "Casa",
     operation: "Venta",
@@ -27,6 +33,7 @@ const placeholderProperties: Property[] = [
   },
   {
     ref: "CMA-118",
+    slug: "casa-en-gran-jardin",
     title: "Casa en Gran Jardín",
     type: "Casa",
     operation: "Venta",
@@ -44,6 +51,7 @@ const placeholderProperties: Property[] = [
   },
   {
     ref: "CMA-126",
+    slug: "departamento-en-valle-del-campestre",
     title: "Departamento en Valle del Campestre",
     type: "Departamento",
     operation: "Renta",
@@ -61,6 +69,7 @@ const placeholderProperties: Property[] = [
   },
   {
     ref: "CMA-141",
+    slug: "terreno-en-canada-del-refugio",
     title: "Terreno en Cañada del Refugio",
     type: "Terreno",
     operation: "Venta",
@@ -78,6 +87,7 @@ const placeholderProperties: Property[] = [
   },
   {
     ref: "CMA-134",
+    slug: "casa-en-jardines-del-moral",
     title: "Casa en Jardines del Moral",
     type: "Casa",
     operation: "Venta",
@@ -95,10 +105,16 @@ const placeholderProperties: Property[] = [
   },
 ];
 
+// Available/reserved first, sold last (stable: preserves query order within groups).
+function soldLast(list: Property[]): Property[] {
+  const rank = (p: Property) => (p.status === "Vendida" ? 1 : 0);
+  return [...list].sort((a, b) => rank(a) - rank(b));
+}
+
 export async function getProperties(): Promise<Property[]> {
-  if (!isSanityConfigured) return placeholderProperties;
+  if (!isSanityConfigured) return soldLast(placeholderProperties);
   try {
-    return await client.fetch<Property[]>(PROPERTIES_QUERY);
+    return soldLast(await client.fetch<Property[]>(PROPERTIES_QUERY));
   } catch (e) {
     console.error("Sanity: no se pudieron cargar las propiedades:", e);
     return [];
@@ -114,5 +130,28 @@ export async function getFeaturedProperty(): Promise<Property | null> {
   } catch (e) {
     console.error("Sanity: no se pudo cargar la propiedad destacada:", e);
     return null;
+  }
+}
+
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  if (!isSanityConfigured) {
+    return placeholderProperties.find((p) => p.slug === slug) ?? null;
+  }
+  try {
+    return (await client.fetch<Property | null>(PROPERTY_BY_SLUG_QUERY, { slug })) ?? null;
+  } catch (e) {
+    console.error("Sanity: no se pudo cargar la propiedad:", e);
+    return null;
+  }
+}
+
+export async function getAllSlugs(): Promise<string[]> {
+  if (!isSanityConfigured) return placeholderProperties.map((p) => p.slug);
+  try {
+    const rows = await client.fetch<{ slug: string }[]>(SLUGS_QUERY);
+    return rows.map((r) => r.slug);
+  } catch (e) {
+    console.error("Sanity: no se pudieron cargar los enlaces:", e);
+    return [];
   }
 }

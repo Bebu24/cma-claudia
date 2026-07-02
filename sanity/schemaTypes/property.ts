@@ -17,6 +17,15 @@ export const property = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: "slug",
+      title: "Enlace (URL)",
+      type: "slug",
+      options: { source: "title", maxLength: 96 },
+      description:
+        "Haz clic en «Generate» para crearlo a partir del título. Es la dirección de la página de esta propiedad.",
+      validation: (r) => r.required(),
+    }),
+    defineField({
       name: "ref",
       title: "Código de referencia",
       type: "string",
@@ -54,8 +63,8 @@ export const property = defineType({
       name: "price",
       title: "Precio (MXN)",
       type: "number",
-      description: "Para renta, es el precio mensual.",
-      validation: (r) => r.required().positive(),
+      description: "Déjalo vacío para mostrar «Precio a consultar». Para renta, es el precio mensual.",
+      validation: (r) => r.positive(),
     }),
     defineField({
       name: "status",

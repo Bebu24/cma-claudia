@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { Property } from "@/lib/types";
 import { site } from "@/lib/site";
-import { formatPrice } from "@/lib/format";
+import { priceText } from "@/lib/format";
 import { listingImageUrl } from "@/sanity/image";
 import { GableGlyph } from "./icons";
 
@@ -50,7 +50,7 @@ export function Hero({ featured }: { featured: Property | null }) {
           {featured && (
             <div className="absolute left-[14px] -bottom-[16px] bg-marfil border border-linea rounded-[3px] px-[15px] py-[13px] shadow-[0_14px_34px_-22px_rgba(20,36,27,0.6)]">
               <span className="font-mono text-[0.62rem] tracking-[0.22em] uppercase text-salvia">Destacada</span>
-              <div className="font-mono font-medium text-[1.05rem] text-pino mt-[3px]">{formatPrice(featured.price)}</div>
+              <div className="font-mono font-medium text-[1.05rem] text-pino mt-[3px]">{priceText(featured.price)}</div>
               <div className="text-[0.78rem] text-salvia mt-[1px]">{featured.type} · {featured.colonia}</div>
             </div>
           )}

@@ -10,17 +10,18 @@ export type PropertyType = "Casa" | "Departamento" | "Terreno" | "Local" | "Ofic
 
 export interface Property {
   ref: string;          // admin-only code; never shown in the UI, but rides in the WhatsApp message
+  slug: string;         // URL of the property page, e.g. "casa-en-gran-jardin"
   title: string;
   type: PropertyType;
   operation: Operation;
   colonia: string;
   mapAddress?: string;  // optional location for the map embed
-  price: number;        // MXN. For Renta this is the monthly amount.
-  bedrooms: number;
-  bathrooms: number;
-  parking: number;
-  builtM2: number;      // construcción
-  lotM2: number;        // terreno
+  price?: number;       // MXN (monthly for Renta). Empty ⇒ "Precio a consultar".
+  bedrooms?: number;
+  bathrooms?: number;
+  parking?: number;
+  builtM2?: number;     // construcción
+  lotM2?: number;       // terreno
   status: PropertyStatus;
   featured: boolean;    // pins the property into the hero
   description: string;

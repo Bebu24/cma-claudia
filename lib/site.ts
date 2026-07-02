@@ -4,6 +4,10 @@
 // ───────────────────────────────────────────────────────────────────
 
 export const site = {
+  // Public URL of the site. Set NEXT_PUBLIC_SITE_URL to the real domain at
+  // deploy time (used for the sitemap, robots.txt and social share links).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+
   brandName: "CMA",
   agentName: "Claudia del Carmen Madrigal Andaluz",
   agentShort: "Claudia Madrigal",

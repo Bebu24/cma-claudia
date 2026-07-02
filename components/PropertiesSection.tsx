@@ -1,17 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Property } from "@/lib/types";
 import { FilterBar, type Filters } from "./FilterBar";
 import { PropertyCard } from "./PropertyCard";
-import { PropertyModal } from "./PropertyModal";
 import { FloatingWhatsApp } from "./FloatingWhatsApp";
 
 const EMPTY: Filters = { op: "", tipo: "", rec: 0, precio: 0, col: "" };
 
 export function PropertiesSection({ properties }: { properties: Property[] }) {
   const [filters, setFilters] = useState<Filters>(EMPTY);
-  const [selected, setSelected] = useState<Property | null>(null);
 
   function onChange<K extends keyof Filters>(key: K, value: Filters[K]) {
     setFilters((f) => ({ ...f, [key]: value }));
@@ -23,23 +21,11 @@ export function PropertiesSection({ properties }: { properties: Property[] }) {
       (p) =>
         (!filters.op || p.operation === filters.op) &&
         (!filters.tipo || p.type === filters.tipo) &&
-        (filters.rec === 0 || p.bedrooms >= filters.rec) &&
-        (filters.precio === 0 || p.operation === "Renta" || p.price <= filters.precio) &&
+        (filters.rec === 0 || p.bedrooms == null || p.bedrooms >= filters.rec) &&
+        (filters.precio === 0 || p.operation === "Renta" || p.price == null || p.price <= filters.precio) &&
         (!col || p.colonia.toLowerCase().includes(col)),
     );
   }, [properties, filters]);
-
-  // Lock background scroll and close on Escape while the modal is open.
-  useEffect(() => {
-    if (!selected) return;
-    document.body.style.overflow = "hidden";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelected(null);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [selected]);
 
   return (
     <>
@@ -54,7 +40,7 @@ export function PropertiesSection({ properties }: { properties: Property[] }) {
           {list.length > 0 ? (
             <div className="grid gap-[22px] grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               {list.map((p) => (
-                <PropertyCard key={p.ref} property={p} onSelect={setSelected} />
+                <PropertyCard key={p.slug} property={p} />
               ))}
             </div>
           ) : (
@@ -65,8 +51,7 @@ export function PropertiesSection({ properties }: { properties: Property[] }) {
         </div>
       </section>
 
-      {!selected && <FloatingWhatsApp />}
-      {selected && <PropertyModal property={selected} onClose={() => setSelected(null)} />}
+      <FloatingWhatsApp />
     </>
   );
 }
