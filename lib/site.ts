@@ -29,5 +29,5 @@ export const site = {
     "Claudia ha acompañado a familias de León durante más de doce años en una de las decisiones más importantes de su vida: encontrar el lugar correcto para vivir.",
     "Su trabajo se concentra por completo en León, Guanajuato, lo que le permite conocer a fondo cada colonia, sus precios reales y el tipo de vida que ofrece. No trabaja con prisa ni con presión: escucha lo que cada familia necesita y solo muestra propiedades que valen su tiempo.",
   ],
-  signature: "Encontremos juntos tu próximo hogar.",
+  signature: "Encontremos tu próximo hogar.",
 } as const;

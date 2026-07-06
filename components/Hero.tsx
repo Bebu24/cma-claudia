@@ -12,7 +12,7 @@ export function Hero({ featured }: { featured: Property | null }) {
       <div className="mx-auto max-w-[1180px] px-[22px] grid gap-[34px] md:grid-cols-[1.05fr_0.95fr] md:items-center">
         <div>
           <span className="font-mono text-[0.72rem] tracking-[0.22em] uppercase text-salvia">
-            {site.brandName} · {site.city}
+            {site.city}
           </span>
           <h1 className="font-display font-extrabold text-tinta text-[clamp(2.6rem,8vw,4.4rem)] my-[0.32em]">
             Encontremos tu <span className="text-pino">próximo hogar</span>.

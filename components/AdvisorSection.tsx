@@ -5,7 +5,7 @@ import { WhatsAppButton } from "./WhatsAppButton";
 
 export function AdvisorSection() {
   return (
-    <section id="claudia" className="py-[60px]">
+    <section id="claudia" className="py-[64px] bg-[#e2eae4] border-t border-b border-[#cdddd1]">
       <div className="mx-auto max-w-[1180px] px-[22px] grid gap-[30px] md:grid-cols-[0.8fr_1.2fr] md:items-center">
         <div className="photo-gradient md:max-w-[320px] aspect-[4/5] rounded-[4px] flex flex-col items-center justify-center gap-[10px]">
           <GableGlyph className="w-[38%] text-crema opacity-40" />
