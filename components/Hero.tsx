@@ -8,8 +8,8 @@ import { GableGlyph } from "./icons";
 export function Hero({ featured }: { featured: Property | null }) {
   const heroImg = featured?.images?.[0];
   return (
-    <section className="py-[54px] md:py-[70px]">
-      <div className="mx-auto max-w-[1180px] px-[22px] grid gap-[34px] md:grid-cols-[1.05fr_0.95fr] md:items-center">
+    <section className="min-h-[calc(100svh-70px)] flex items-center py-[40px]">
+      <div className="mx-auto max-w-[1180px] w-full px-[22px] grid gap-[34px] md:grid-cols-[1.05fr_0.95fr] md:items-center">
         <div>
           <span className="font-mono text-[0.72rem] tracking-[0.22em] uppercase text-salvia">
             {site.city}

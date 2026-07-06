@@ -32,7 +32,7 @@ export function PropertiesSection({ properties }: { properties: Property[] }) {
       <FilterBar filters={filters} count={list.length} onChange={onChange} />
 
       <section className="py-[40px] pb-[12px]">
-        <div className="mx-auto max-w-[1180px] px-[22px]">
+        <div className="mx-auto max-w-[1400px] px-[22px]">
           <div className="flex items-end justify-between gap-[14px] mb-[24px]">
             <h2 className="font-display font-bold text-[clamp(1.5rem,4vw,2rem)]">Propiedades en León</h2>
           </div>

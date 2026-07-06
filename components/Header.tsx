@@ -15,6 +15,7 @@ export function Header() {
 
         <div className="flex items-center gap-[30px]">
           <nav className="hidden md:flex gap-[30px] items-center" aria-label="Principal">
+            <a href="#top" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">Destacada</a>
             <a href="#propiedades" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">Propiedades</a>
             <a href="#claudia" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">{site.asesorLabel}</a>
             <a href="#contacto" className="text-[0.88rem] font-medium opacity-80 hover:opacity-100">Contacto</a>

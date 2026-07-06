@@ -19,7 +19,7 @@ const labelCls = "font-mono text-[0.62rem] tracking-[0.14em] uppercase text-[#a8
 export function FilterBar({ filters, count, onChange }: Props) {
   return (
     <section id="propiedades" className="bg-pino text-crema py-[18px]">
-      <div className="mx-auto max-w-[1180px] px-[22px] grid gap-3">
+      <div className="mx-auto max-w-[1400px] px-[22px] grid gap-3">
         <div className="flex items-baseline justify-between gap-[10px] flex-wrap">
           <span className="font-mono text-[0.72rem] tracking-[0.22em] uppercase text-[#a8c0b2]">
             Filtrar propiedades
