@@ -16,7 +16,6 @@ export function Footer() {
           <p className="font-display font-semibold text-[clamp(1.5rem,4vw,2rem)] leading-tight text-crema my-[8px] max-w-[16ch]">
             {site.tagline}
           </p>
-          <p className="text-[0.92rem] text-[#cdd9d1] mt-[10px]">Atención exclusiva en {site.city}.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-[22px]">
@@ -24,7 +23,7 @@ export function Footer() {
             <div className="font-mono text-[0.66rem] tracking-[0.16em] uppercase text-[#a8c0b2] mb-[9px]">Contacto</div>
             <p className="text-[0.92rem] text-[#cdd9d1] my-[5px]">
               <a href={waGeneric} target="_blank" rel="noopener noreferrer" className="border-b border-white/25">
-                WhatsApp {site.whatsappDisplay}
+                WhatsApp
               </a>
             </p>
             <p className="text-[0.92rem] text-[#cdd9d1] my-[5px]">{site.cityShort}, Gto.</p>

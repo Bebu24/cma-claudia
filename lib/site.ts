@@ -9,7 +9,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 
   brandName: "CMA",
-  agentName: "Claudia del Carmen Madrigal Andaluz",
+  agentName: "Claudia Madrigal Andaluz",
   agentShort: "Claudia Madrigal",
 
   // Spanish gendered role label. "Asesora" for Claudia; flips to "Asesor" for a male agent.
