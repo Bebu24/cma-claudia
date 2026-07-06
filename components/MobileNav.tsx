@@ -8,7 +8,6 @@ const links = [
   { href: "#top", label: "Destacada" },
   { href: "#propiedades", label: "Propiedades" },
   { href: "#claudia", label: site.asesorLabel },
-  { href: "#contacto", label: "Contacto" },
 ];
 
 export function MobileNav() {
