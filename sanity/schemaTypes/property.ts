@@ -13,16 +13,7 @@ export const property = defineType({
       name: "title",
       title: "Título",
       type: "string",
-      description: "Ej. Casa en Gran Jardín",
-      validation: (r) => r.required(),
-    }),
-    defineField({
-      name: "slug",
-      title: "Enlace (URL)",
-      type: "slug",
-      options: { source: "title", maxLength: 96 },
-      description:
-        "Haz clic en «Generate» para crearlo a partir del título. Es la dirección de la página de esta propiedad.",
+      description: "Ej. Casa en Gran Jardín. La dirección web se crea sola a partir de este título.",
       validation: (r) => r.required(),
     }),
     defineField({

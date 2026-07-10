@@ -31,10 +31,12 @@ export const site = {
   ],
   signature: "Encontremos tu próximo hogar.",
 
-  // Certificate shown in the Asesora section. Put the real PDF at
-  // public/docs/certificado.pdf (create the docs folder). Set to null to hide.
+  // Certificate shown in the Asesora section. The PDF (CURP redacted) and the
+  // preview image live in public/docs/. Set to null to hide.
   certificate: {
+    image: "/docs/certificado-preview.webp",
     pdf: "/docs/certificado.pdf",
-    label: "Certificación profesional",
+    label: "Asesoría en comercialización de bienes inmuebles",
+    sub: "Certificación CONOCER · EC0110.02",
   },
 } as const;

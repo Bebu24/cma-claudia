@@ -22,7 +22,7 @@ export function Hero({ featured }: { featured: Property | null }) {
           <div className="flex gap-3 flex-wrap mt-[26px]">
             <a
               href="#propiedades"
-              className="inline-flex items-center gap-2 font-display font-semibold text-[0.92rem] px-5 py-3 rounded-[2px] border border-linea-fuerte text-pino transition-colors hover:border-pino hover:bg-pino/5"
+              className="inline-flex items-center gap-2 font-display font-semibold text-[0.92rem] px-5 py-3 rounded-[2px] bg-pino text-crema transition-colors hover:bg-pino-soft"
             >
               Ver propiedades
             </a>

@@ -1,7 +1,8 @@
 import { site } from "@/lib/site";
 import { waGeneric } from "@/lib/whatsapp";
 import { testimonials } from "@/lib/testimonials";
-import { GableGlyph, AwardIcon } from "./icons";
+import Image from "next/image";
+import { GableGlyph } from "./icons";
 
 export function AdvisorSection() {
   const firstName = site.agentShort.split(" ")[0];
@@ -66,16 +67,21 @@ export function AdvisorSection() {
             href={site.certificate.pdf}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-[22px] flex items-center gap-[16px] bg-marfil border border-linea rounded-[6px] p-[18px] transition-colors hover:border-linea-fuerte group"
+            className="mt-[22px] flex items-center gap-[18px] bg-marfil border border-linea rounded-[6px] p-[16px] transition-colors hover:border-linea-fuerte group"
           >
-            <span className="flex-none w-[52px] h-[52px] rounded-[4px] bg-pino text-crema flex items-center justify-center">
-              <AwardIcon className="w-[30px] h-[30px]" />
-            </span>
+            <Image
+              src={site.certificate.image}
+              alt={site.certificate.label}
+              width={64}
+              height={83}
+              className="flex-none rounded-[3px] border border-linea object-cover object-top"
+            />
             <span className="flex-1">
-              <span className="block font-display font-semibold text-[1rem] text-tinta">{site.certificate.label}</span>
-              <span className="block text-[0.84rem] text-salvia mt-[2px]">Ver certificado (PDF)</span>
+              <span className="block font-mono text-[0.62rem] tracking-[0.14em] uppercase text-salvia">Certificación</span>
+              <span className="block font-display font-semibold text-[1rem] text-tinta mt-[3px]">{site.certificate.label}</span>
+              <span className="block text-[0.82rem] text-salvia mt-[2px]">{site.certificate.sub} · Ver certificado (PDF)</span>
             </span>
-            <span className="font-mono text-[0.72rem] text-salvia group-hover:text-pino">→</span>
+            <span className="font-mono text-[0.72rem] text-salvia group-hover:text-pino">&rarr;</span>
           </a>
         )}
       </div>

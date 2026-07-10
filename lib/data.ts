@@ -1,21 +1,25 @@
 import type { Property } from "./types";
 import { client } from "@/sanity/client";
 import { isSanityConfigured } from "@/sanity/env";
-import {
-  PROPERTIES_QUERY,
-  FEATURED_QUERY,
-  PROPERTY_BY_SLUG_QUERY,
-  SLUGS_QUERY,
-} from "@/sanity/queries";
+import { PROPERTIES_QUERY, FEATURED_QUERY } from "@/sanity/queries";
+import { slugify } from "./slug";
+
+// Property as it comes from Sanity / placeholders, before we attach the
+// title-derived URL slug.
+type RawProperty = Omit<Property, "slug">;
+
+// Attach the slug derived from the title.
+function withSlug(p: RawProperty): Property {
+  return { ...p, slug: slugify(p.title) };
+}
 
 // ⚠ PLACEHOLDER DATA — five invented León listings. Used only as a fallback
 // before the Sanity project is configured (no NEXT_PUBLIC_SANITY_PROJECT_ID).
 // Once Sanity is connected, real listings come from the Content Lake instead.
 
-const placeholderProperties: Property[] = [
+const placeholderProperties: RawProperty[] = [
   {
     ref: "CMA-150",
-    slug: "casa-en-lomas-del-campestre",
     title: "Casa en Lomas del Campestre",
     type: "Casa",
     operation: "Venta",
@@ -33,7 +37,6 @@ const placeholderProperties: Property[] = [
   },
   {
     ref: "CMA-118",
-    slug: "casa-en-gran-jardin",
     title: "Casa en Gran Jardín",
     type: "Casa",
     operation: "Venta",
@@ -51,7 +54,6 @@ const placeholderProperties: Property[] = [
   },
   {
     ref: "CMA-126",
-    slug: "departamento-en-valle-del-campestre",
     title: "Departamento en Valle del Campestre",
     type: "Departamento",
     operation: "Renta",
@@ -69,7 +71,6 @@ const placeholderProperties: Property[] = [
   },
   {
     ref: "CMA-141",
-    slug: "terreno-en-canada-del-refugio",
     title: "Terreno en Cañada del Refugio",
     type: "Terreno",
     operation: "Venta",
@@ -87,7 +88,6 @@ const placeholderProperties: Property[] = [
   },
   {
     ref: "CMA-134",
-    slug: "casa-en-jardines-del-moral",
     title: "Casa en Jardines del Moral",
     type: "Casa",
     operation: "Venta",
@@ -112,9 +112,15 @@ function soldLast(list: Property[]): Property[] {
 }
 
 export async function getProperties(): Promise<Property[]> {
-  if (!isSanityConfigured) return soldLast(placeholderProperties);
+  const raw = isSanityConfigured
+    ? await safeFetch(PROPERTIES_QUERY)
+    : placeholderProperties;
+  return soldLast(raw.map(withSlug));
+}
+
+async function safeFetch(query: string): Promise<RawProperty[]> {
   try {
-    return soldLast(await client.fetch<Property[]>(PROPERTIES_QUERY));
+    return await client.fetch<RawProperty[]>(query);
   } catch (e) {
     console.error("Sanity: no se pudieron cargar las propiedades:", e);
     return [];
@@ -123,10 +129,12 @@ export async function getProperties(): Promise<Property[]> {
 
 export async function getFeaturedProperty(): Promise<Property | null> {
   if (!isSanityConfigured) {
-    return placeholderProperties.find((p) => p.featured) ?? placeholderProperties[0] ?? null;
+    const p = placeholderProperties.find((x) => x.featured) ?? placeholderProperties[0];
+    return p ? withSlug(p) : null;
   }
   try {
-    return (await client.fetch<Property | null>(FEATURED_QUERY)) ?? null;
+    const p = await client.fetch<RawProperty | null>(FEATURED_QUERY);
+    return p ? withSlug(p) : null;
   } catch (e) {
     console.error("Sanity: no se pudo cargar la propiedad destacada:", e);
     return null;
@@ -134,24 +142,11 @@ export async function getFeaturedProperty(): Promise<Property | null> {
 }
 
 export async function getPropertyBySlug(slug: string): Promise<Property | null> {
-  if (!isSanityConfigured) {
-    return placeholderProperties.find((p) => p.slug === slug) ?? null;
-  }
-  try {
-    return (await client.fetch<Property | null>(PROPERTY_BY_SLUG_QUERY, { slug })) ?? null;
-  } catch (e) {
-    console.error("Sanity: no se pudo cargar la propiedad:", e);
-    return null;
-  }
+  const all = await getProperties();
+  return all.find((p) => p.slug === slug) ?? null;
 }
 
 export async function getAllSlugs(): Promise<string[]> {
-  if (!isSanityConfigured) return placeholderProperties.map((p) => p.slug);
-  try {
-    const rows = await client.fetch<{ slug: string }[]>(SLUGS_QUERY);
-    return rows.map((r) => r.slug);
-  } catch (e) {
-    console.error("Sanity: no se pudieron cargar los enlaces:", e);
-    return [];
-  }
+  const all = await getProperties();
+  return Array.from(new Set(all.map((p) => p.slug)));
 }
