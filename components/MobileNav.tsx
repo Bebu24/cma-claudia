@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { site } from "@/lib/site";
+import Link from "next/link";
 import { MenuIcon, CloseIcon } from "./icons";
 
 const links = [
-  { href: "#top", label: "Destacada" },
-  { href: "#propiedades", label: "Propiedades" },
-  { href: "#claudia", label: site.asesorLabel },
+  { href: "/#top", label: "Destacada" },
+  { href: "/#propiedades", label: "Propiedades" },
+  { href: "/#claudia", label: site.asesorLabel },
 ];
 
 export function MobileNav() {
@@ -33,14 +34,14 @@ export function MobileNav() {
         >
           <nav className="mx-auto max-w-[1180px] px-[22px] py-2 flex flex-col" aria-label="Navegación móvil">
             {links.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="py-3 text-[0.95rem] font-medium border-b border-linea last:border-b-0"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

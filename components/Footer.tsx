@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import { waGeneric } from "@/lib/whatsapp";
+import Link from "next/link";
 import { BrandMark } from "./icons";
 
 export function Footer() {
@@ -7,12 +8,12 @@ export function Footer() {
     <footer id="contacto" className="bg-pino text-crema pt-[46px] pb-[30px]">
       <div className="mx-auto max-w-[1180px] px-[22px] grid gap-[26px] md:grid-cols-[1.4fr_1fr]">
         <div>
-          <a href="#top" className="flex items-center gap-[12px] mb-[18px]">
+          <Link href="/#top" className="flex items-center gap-[12px] mb-[18px]">
             <BrandMark className="w-[34px] h-[34px] text-crema flex-none" />
             <span className="font-display font-extrabold tracking-[0.34em] text-[1.1rem] text-crema pl-[0.34em]">
               {site.brandName}
             </span>
-          </a>
+          </Link>
           <p className="font-display font-semibold text-[clamp(1.5rem,4vw,2rem)] leading-tight text-crema my-[8px] max-w-[16ch]">
             {site.tagline}
           </p>
@@ -30,8 +31,8 @@ export function Footer() {
           </div>
           <div>
             <div className="font-mono text-[0.66rem] tracking-[0.16em] uppercase text-[#a8c0b2] mb-[9px]">Secciones</div>
-            <p className="text-[0.92rem] text-[#cdd9d1] my-[5px]"><a href="#propiedades" className="border-b border-white/25">Propiedades</a></p>
-            <p className="text-[0.92rem] text-[#cdd9d1] my-[5px]"><a href="#claudia" className="border-b border-white/25">{site.asesorLabel}</a></p>
+            <p className="text-[0.92rem] text-[#cdd9d1] my-[5px]"><Link href="/#propiedades" className="border-b border-white/25">Propiedades</Link></p>
+            <p className="text-[0.92rem] text-[#cdd9d1] my-[5px]"><Link href="/#claudia" className="border-b border-white/25">{site.asesorLabel}</Link></p>
           </div>
         </div>
       </div>

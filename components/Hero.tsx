@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { Property } from "@/lib/types";
 import { site } from "@/lib/site";
 import { priceText } from "@/lib/format";
