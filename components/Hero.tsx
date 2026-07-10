@@ -2,11 +2,9 @@ import Image from "next/image";
 import type { Property } from "@/lib/types";
 import { site } from "@/lib/site";
 import { priceText } from "@/lib/format";
-import { listingImageUrl } from "@/sanity/image";
-import { GableGlyph } from "./icons";
+import { HeroCarousel } from "./HeroCarousel";
 
 export function Hero({ featured }: { featured: Property | null }) {
-  const heroImg = featured?.images?.[0];
   return (
     <section className="min-h-[calc(100svh-70px)] flex items-center py-[40px]">
       <div className="mx-auto max-w-[1180px] w-full px-[22px] grid gap-[34px] md:grid-cols-[1.05fr_0.95fr] md:items-center">
@@ -32,19 +30,8 @@ export function Hero({ featured }: { featured: Property | null }) {
         </div>
 
         <div className="relative md:max-w-[420px] md:ml-auto w-full">
-          <div className="gable-clip relative hero-gradient aspect-[4/4.4] w-full overflow-hidden flex items-end justify-center p-[26px]">
-            {heroImg ? (
-              <Image
-                src={listingImageUrl(heroImg, 720, 800)}
-                alt={featured?.title ?? "Propiedad destacada"}
-                fill
-                sizes="(max-width:768px) 100vw, 420px"
-                priority
-                className="object-cover"
-              />
-            ) : (
-              <GableGlyph className="w-[46%] text-crema opacity-50" />
-            )}
+          <div className="gable-clip relative hero-gradient aspect-[4/4.4] w-full overflow-hidden">
+            <HeroCarousel images={featured?.images ?? []} title={featured?.title ?? "Propiedad destacada"} />
           </div>
 
           {featured && (

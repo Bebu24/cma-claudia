@@ -1,6 +1,7 @@
 import { site } from "@/lib/site";
 import { waGeneric } from "@/lib/whatsapp";
-import { GableGlyph } from "./icons";
+import { testimonials } from "@/lib/testimonials";
+import { GableGlyph, AwardIcon } from "./icons";
 
 export function AdvisorSection() {
   const firstName = site.agentShort.split(" ")[0];
@@ -40,6 +41,43 @@ export function AdvisorSection() {
             </a>
           </div>
         </div>
+
+        {/* Testimonios */}
+        <div className="mt-[44px]">
+          <span className="font-mono text-[0.72rem] tracking-[0.24em] uppercase text-salvia">Testimonios</span>
+          <div className="grid gap-[18px] md:grid-cols-3 mt-[16px]">
+            {testimonials.map((t) => (
+              <figure key={t.name} className="bg-marfil border border-linea rounded-[6px] p-[22px] m-0 flex flex-col">
+                <blockquote className="text-[0.98rem] text-[#33433a] leading-relaxed m-0">
+                  &ldquo;{t.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-auto pt-[16px]">
+                  <div className="font-display font-semibold text-[0.95rem] text-tinta">{t.name}</div>
+                  <div className="font-mono text-[0.68rem] tracking-[0.06em] uppercase text-salvia mt-[2px]">{t.detail}</div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
+        {/* Certificación */}
+        {site.certificate && (
+          <a
+            href={site.certificate.pdf}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-[22px] flex items-center gap-[16px] bg-marfil border border-linea rounded-[6px] p-[18px] transition-colors hover:border-linea-fuerte group"
+          >
+            <span className="flex-none w-[52px] h-[52px] rounded-[4px] bg-pino text-crema flex items-center justify-center">
+              <AwardIcon className="w-[30px] h-[30px]" />
+            </span>
+            <span className="flex-1">
+              <span className="block font-display font-semibold text-[1rem] text-tinta">{site.certificate.label}</span>
+              <span className="block text-[0.84rem] text-salvia mt-[2px]">Ver certificado (PDF)</span>
+            </span>
+            <span className="font-mono text-[0.72rem] text-salvia group-hover:text-pino">→</span>
+          </a>
+        )}
       </div>
     </section>
   );

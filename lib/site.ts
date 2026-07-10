@@ -30,4 +30,11 @@ export const site = {
     "Su trabajo se concentra por completo en León, Guanajuato, lo que le permite conocer a fondo cada colonia, sus precios reales y el tipo de vida que ofrece. No trabaja con prisa ni con presión: escucha lo que cada familia necesita y solo muestra propiedades que valen su tiempo.",
   ],
   signature: "Encontremos tu próximo hogar.",
+
+  // Certificate shown in the Asesora section. Put the real PDF at
+  // public/docs/certificado.pdf (create the docs folder). Set to null to hide.
+  certificate: {
+    pdf: "/docs/certificado.pdf",
+    label: "Certificación profesional",
+  },
 } as const;

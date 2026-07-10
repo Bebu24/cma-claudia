@@ -75,3 +75,13 @@ export function CloseIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+export function AwardIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={1.7} aria-hidden="true">
+      <circle cx="12" cy="9" r="5.2" />
+      <path d="M9.2 13.4 7.6 20l4.4-2.4L16.4 20l-1.6-6.6" />
+      <path d="M12 6.6l.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z" strokeWidth={1.2} />
+    </svg>
+  );
+}
