@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
 import { waGeneric } from "@/lib/whatsapp";
-import { testimonials } from "@/lib/testimonials";
 
 export function AdvisorSection() {
   return (
@@ -26,23 +25,6 @@ export function AdvisorSection() {
           >
             Asesoría aquí
           </a>
-        </div>
-
-        <div className="mt-[44px]">
-          <span className="font-mono text-[0.72rem] tracking-[0.24em] uppercase text-salvia">Testimonios</span>
-          <div className="grid gap-[18px] md:grid-cols-3 mt-[16px]">
-            {testimonials.map((t) => (
-              <figure key={t.name} className="bg-marfil border border-linea rounded-[6px] p-[22px] m-0 flex flex-col">
-                <blockquote className="text-[0.98rem] text-[#33433a] leading-relaxed m-0">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-auto pt-[16px]">
-                  <div className="font-display font-semibold text-[0.95rem] text-tinta">{t.name}</div>
-                  <div className="font-mono text-[0.68rem] tracking-[0.06em] uppercase text-salvia mt-[2px]">{t.detail}</div>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
 
         {site.certificate && (
