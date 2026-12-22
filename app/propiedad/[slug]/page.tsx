@@ -11,7 +11,6 @@ import { Footer } from "@/components/Footer";
 import { PropertyGallery } from "@/components/PropertyGallery";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
-// Pre-render one page per listing at build time.
 export async function generateStaticParams() {
   const slugs = await getAllSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -19,7 +18,7 @@ export async function generateStaticParams() {
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Per-property <title> and description — what Google and WhatsApp previews see.
+// Used by Google and WhatsApp previews.
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getPropertyBySlug(slug);
@@ -31,7 +30,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function specPairs(p: Property): [string, string][] {
-  // Only the specs the listing actually has; empty fields are skipped.
   const pairs: ([string, string] | null)[] =
     p.type === "Terreno"
       ? [

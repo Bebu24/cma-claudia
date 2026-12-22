@@ -6,8 +6,7 @@ import type { SanityImageSource } from "@sanity/image-url";
 import { listingImageUrl } from "@/sanity/image";
 import { GableGlyph } from "./icons";
 
-// Cycles through the featured property's photos inside the hero gable.
-// One photo (or none) renders statically; two or more auto-advance.
+// Auto-advances when the featured property has more than one photo.
 export function HeroCarousel({ images, title }: { images: SanityImageSource[]; title: string }) {
   const [active, setActive] = useState(0);
 

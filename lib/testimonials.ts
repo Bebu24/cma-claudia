@@ -1,5 +1,4 @@
-// ⚠ PLACEHOLDER TESTIMONIALS — invented quotes to judge the design.
-// Replace with real client quotes (with their permission) before launch.
+// Sample quotes, not real clients. Replace before launch.
 
 export interface Testimonial {
   quote: string;

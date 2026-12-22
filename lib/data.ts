@@ -4,18 +4,13 @@ import { isSanityConfigured } from "@/sanity/env";
 import { PROPERTIES_QUERY, FEATURED_QUERY } from "@/sanity/queries";
 import { slugify } from "./slug";
 
-// Property as it comes from Sanity / placeholders, before we attach the
-// title-derived URL slug.
 type RawProperty = Omit<Property, "slug">;
 
-// Attach the slug derived from the title.
 function withSlug(p: RawProperty): Property {
   return { ...p, slug: slugify(p.title) };
 }
 
-// ⚠ PLACEHOLDER DATA — five invented León listings. Used only as a fallback
-// before the Sanity project is configured (no NEXT_PUBLIC_SANITY_PROJECT_ID).
-// Once Sanity is connected, real listings come from the Content Lake instead.
+// Sample listings. Only used when Sanity is not configured.
 
 const placeholderProperties: RawProperty[] = [
   {
@@ -105,7 +100,7 @@ const placeholderProperties: RawProperty[] = [
   },
 ];
 
-// Available/reserved first, sold last (stable: preserves query order within groups).
+// Sold listings go last.
 function soldLast(list: Property[]): Property[] {
   const rank = (p: Property) => (p.status === "Vendida" ? 1 : 0);
   return [...list].sort((a, b) => rank(a) - rank(b));

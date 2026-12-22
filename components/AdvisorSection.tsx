@@ -7,7 +7,6 @@ export function AdvisorSection() {
   return (
     <section id="claudia" className="py-[56px] md:py-[72px]">
       <div className="mx-auto max-w-[1180px] px-[22px]">
-        {/* Dark contained panel — sets the advisor apart from the light property grid */}
         <div className="bg-pino text-crema rounded-[14px] p-[32px] md:p-[52px]">
           <span className="font-mono text-[0.72rem] tracking-[0.24em] uppercase text-[#a8c0b2]">
             {site.asesorLabel}
@@ -29,7 +28,6 @@ export function AdvisorSection() {
           </a>
         </div>
 
-        {/* Testimonios */}
         <div className="mt-[44px]">
           <span className="font-mono text-[0.72rem] tracking-[0.24em] uppercase text-salvia">Testimonios</span>
           <div className="grid gap-[18px] md:grid-cols-3 mt-[16px]">
@@ -47,7 +45,6 @@ export function AdvisorSection() {
           </div>
         </div>
 
-        {/* Certificación */}
         {site.certificate && (
           <a
             href={site.certificate.pdf}

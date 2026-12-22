@@ -1,6 +1,4 @@
-// GROQ queries. The projection maps Sanity fields onto the Property shape the
-// components use. The URL slug is NOT stored in Sanity — it's derived from the
-// title in the data layer (see lib/slug.ts), so editors never touch a URL field.
+// The slug comes from the title (lib/slug.ts), not from Sanity.
 
 const projection = `
   "ref": ref,

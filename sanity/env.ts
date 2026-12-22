@@ -1,7 +1,4 @@
-// Reads the Sanity connection values from the environment.
-// Until NEXT_PUBLIC_SANITY_PROJECT_ID is set (in .env.local), the site
-// falls back to the local placeholder listings — so nothing breaks before
-// the CMS exists.
+// Without a project ID the site uses the sample listings.
 
 export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2026-06-01";
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";

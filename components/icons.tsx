@@ -1,6 +1,5 @@
 type IconProps = { className?: string };
 
-// The CMA mark: house/gable outline with the two horizontal rules.
 export function BrandMark({ className }: IconProps) {
   return (
     <svg viewBox="0 0 60 60" className={className} aria-hidden="true">
@@ -11,7 +10,6 @@ export function BrandMark({ className }: IconProps) {
   );
 }
 
-// Simple gable silhouette used as the placeholder glyph and hero motif.
 export function GableGlyph({ className }: IconProps) {
   return (
     <svg viewBox="0 0 60 60" className={className} aria-hidden="true">

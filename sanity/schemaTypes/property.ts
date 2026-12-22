@@ -1,8 +1,7 @@
 import { defineType, defineField } from "sanity";
 
-// This schema IS Claudia's editing form. Field titles/descriptions are in
-// Spanish because she is the one filling it in. Fields that don't apply to
-// land (recámaras, baños, etc.) hide automatically when Tipo = Terreno.
+// Labels are in Spanish because the client fills in this form.
+// Fields that don't apply to land are hidden when Tipo = Terreno.
 
 export const property = defineType({
   name: "property",

@@ -1,9 +1,6 @@
 @import "tailwindcss";
 
-/* ─────────────────────────────────────────────────────────────
-   PER-SITE BRAND PALETTE  ·  derived from the CMA logo (forest green on cream).
-   When cloning for another agent, this block + lib/site.ts are what you change.
-   ───────────────────────────────────────────────────────────── */
+/* Brand palette. Change this and lib/site.ts for another client. */
 @theme {
   --color-tinta: #14241b;        /* deepest green-black, headings */
   --color-pino: #213d31;         /* primary brand green (logo ink) */
@@ -43,7 +40,6 @@
   }
 }
 
-/* ── Brand-specific visuals: not worth utility classes ───────── */
 .gable-clip {
   clip-path: polygon(50% 0, 100% 26%, 100% 100%, 0 100%, 0 26%);
 }

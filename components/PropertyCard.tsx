@@ -20,7 +20,6 @@ function Specs({ p }: { p: Property }) {
   const item = "flex items-center gap-[5px] font-mono text-[0.78rem] text-[#3a4a40]";
   const icon = "w-[15px] h-[15px] text-salvia";
 
-  // Only render the specs the listing actually has; empty fields show nothing.
   const entries: React.ReactNode[] =
     p.type === "Terreno"
       ? [
